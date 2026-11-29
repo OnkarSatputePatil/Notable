@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Notable</title>
+  <style>
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-secondary: #eef1f6;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+      --border-color: #e5e7eb;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --success: #10b981;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.18);
+
+      /* Note Colors - Light */
+      --note-default-bg: #ffffff;
+      --note-default-border: #e5e7eb;
+      --note-amber-bg: #fef3c7;
+      --note-amber-border: #fcd34d;
+      --note-mint-bg: #d1fae5;
+      --note-mint-border: #6ee7b7;
+      --note-sky-bg: #dbeafe;
+      --note-sky-border: #93c5fd;
+      --note-lavender-bg: #ede9fe;
+      --note-lavender-border: #c4b5fd;
+      --note-rose-bg: #ffe4e6;
+      --note-rose-border: #fda4af;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0f1117;
+      --bg-surface: #181b23;
+      --bg-surface-secondary: #222632;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border-color: #2b303e;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --success: #34d399;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.6);
+
+      /* Note Colors - Dark */
+      --note-default-bg: #181b23;
+      --note-default-border: #2b303e;
+      --note-amber-bg: #2e2412;
+      --note-amber-border: #6b4e16;
+      --note-mint-bg: #102a22;
+      --note-mint-border: #1e5c48;
+      --note-sky-bg: #13233a;
+      --note-sky-border: #254b7c;
+      --note-lavender-bg: #221a38;
+      --note-lavender-border: #483578;
+      --note-rose-bg: #31161e;
+      --note-rose-border: #6c283b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 92px;
+    }
+
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-surface-secondary);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+    }
+
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: none;
+    }
+
+    .clear-search.visible {
+      display: flex;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background-color: rgba(128, 128, 128, 0.16);
+    }
+
+    .tab-btn.active .tab-count {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    /* Trash Notice Banner */
+    .trash-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .trash-banner.visible {
+      display: flex;
+    }
+
+    .empty-trash-btn {
+      background-color: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Notes Grid */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Note Card */
+    .note-card {
+      background-color: var(--note-default-bg);
+      border: 1.5px solid var(--note-default-border);
+      border-radius: 16px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-card[data-color="amber"] {
+      background-color: var(--note-amber-bg);
+      border-color: var(--note-amber-border);
+    }
+    .note-card[data-color="mint"] {
+      background-color: var(--note-mint-bg);
+      border-color: var(--note-mint-border);
+    }
+    .note-card[data-color="sky"] {
+      background-color: var(--note-sky-bg);
+      border-color: var(--note-sky-border);
+    }
+    .note-card[data-color="lavender"] {
+      background-color: var(--note-lavender-bg);
+      border-color: var(--note-lavender-border);
+    }
+    .note-card[data-color="rose"] {
+      background-color: var(--note-rose-bg);
+      border-color: var(--note-rose-border);
+    }
+
+    .note-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .note-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .pin-badge {
+      color: var(--accent);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .note-preview {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .card-checklist-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .card-check-item.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .card-check-box {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+    }
+
+    .card-check-item.done .card-check-box {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background-color: rgba(128, 128, 128, 0.14);
+      color: var(--text-secondary);
+    }
+
+    .badge-pill.expiry {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .card-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-action-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-action-btn.danger {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .empty-state h3 {
+      font-size: 17px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      max-width: 300px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      height: 54px;
+      padding: 0 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+      z-index: 40;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Modal Backdrop & Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      background-color: var(--note-default-bg);
+      border: 1px solid var(--note-default-border);
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.22s ease-out;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(28px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-sheet[data-color="amber"] {
+      background-color: var(--note-amber-bg);
+      border-color: var(--note-amber-border);
+    }
+    .modal-sheet[data-color="mint"] {
+      background-color: var(--note-mint-bg);
+      border-color: var(--note-mint-border);
+    }
+    .modal-sheet[data-color="sky"] {
+      background-color: var(--note-sky-bg);
+      border-color: var(--note-sky-border);
+    }
+    .modal-sheet[data-color="lavender"] {
+      background-color: var(--note-lavender-bg);
+      border-color: var(--note-lavender-border);
+    }
+    .modal-sheet[data-color="rose"] {
+      background-color: var(--note-rose-bg);
+      border-color: var(--note-rose-border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+    }
+
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* View-Only Reader Mode */
+    .viewer-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .viewer-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .viewer-content {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .viewer-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .viewer-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: rgba(128, 128, 128, 0.08);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .viewer-check-row:hover {
+      background-color: rgba(128, 128, 128, 0.14);
+    }
+
+    .viewer-check-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .viewer-check-text {
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .viewer-check-row.done .viewer-check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Editor Inputs */
+    .editor-title-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .editor-title-input::placeholder,
+    .editor-body-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .editor-body-input {
+      width: 100%;
+      min-height: 150px;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    /* Editor Checklist */
+    .checklist-editor-box {
+      border-top: 1px solid rgba(128, 128, 128, 0.18);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .checklist-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(128, 128, 128, 0.08);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .checklist-edit-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checklist-edit-row input[type="text"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 14.5px;
+      color: var(--text-primary);
+    }
+
+    .checklist-edit-row.done input[type="text"] {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      font-size: 16px;
+    }
+
+    .add-check-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-check-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .add-check-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Color Swatches & Footer */
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(128, 128, 128, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(128, 128, 128, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.15);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+    }
+
+    .swatch-default { background-color: var(--note-default-bg); }
+    .swatch-amber { background-color: var(--note-amber-bg); }
+    .swatch-mint { background-color: var(--note-mint-bg); }
+    .swatch-sky { background-color: var(--note-sky-bg); }
+    .swatch-lavender { background-color: var(--note-lavender-bg); }
+    .swatch-rose { background-color: var(--note-rose-bg); }
+
+    .save-btn {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: none;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #1f2937;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      background: none;
+      border: none;
+      color: #818cf8;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <h1>Notable</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="exportBtn" title="Export JSON Backup" aria-label="Export JSON Backup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="importBtn" title="Import JSON Backup" aria-label="Import JSON Backup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search -->
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search notes or checklists..." />
+      <button class="clear-search" id="clearSearchBtn" aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- Tabs: Notes, Archive, Trash -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="notes">
+        Notes <span class="tab-count" id="notesCount">0</span>
+      </button>
+      <button class="tab-btn" data-tab="archive">
+        Archive <span class="tab-count" id="archiveCount">0</span>
+      </button>
+      <button class="tab-btn" data-tab="trash">
+        Trash <span class="tab-count" id="trashCount">0</span>
+      </button>
+    </div>
+
+    <!-- Trash Info Banner -->
+    <div class="trash-banner" id="trashBanner">
+      <span>Notes in Trash are automatically deleted after 30 days.</span>
+      <button class="empty-trash-btn" id="emptyTrashBtn">Empty Trash</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <main id="notesContainer"></main>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="fab" id="newNoteBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+    New Note
+  </button>
+
+  <!-- View-Only Reader Modal -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="modal-sheet" id="viewerSheet" data-color="default">
+      <div class="modal-header">
+        <button class="icon-btn" id="closeViewerBtn" title="Close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="modal-header-actions" id="viewerActions"></div>
+      </div>
+      <div class="modal-body">
+        <h2 class="viewer-title" id="viewerTitle"></h2>
+        <div class="viewer-meta" id="viewerMeta"></div>
+        <div class="viewer-content" id="viewerContent"></div>
+        <div class="viewer-checklist" id="viewerChecklist"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit / Create Modal -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal-sheet" id="editorSheet" data-color="default">
+      <div class="modal-header">
+        <button class="icon-btn" id="closeEditorBtn" title="Cancel" aria-label="Cancel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="modal-header-actions">
+          <button class="icon-btn" id="editorPinBtn" title="Pin Note" aria-label="Pin Note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 17v5"></path>
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="editorTitle" class="editor-title-input" placeholder="Note title..." />
+        <textarea id="editorBody" class="editor-body-input" placeholder="Write your note here..."></textarea>
+
+        <div class="checklist-editor-box">
+          <div class="checklist-header">
+            <span>Checklist Items</span>
+            <span id="editorChecklistProgress"></span>
+          </div>
+          <div class="checklist-items-list" id="editorChecklistList"></div>
+          <div class="add-check-row">
+            <input type="text" id="newCheckItemInput" class="add-check-input" placeholder="Add a task item..." />
+            <button type="button" id="addCheckItemBtn" class="add-check-btn">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="color-swatches" id="colorSwatches">
+          <button type="button" class="swatch-btn swatch-default active" data-color="default" title="Default"></button>
+          <button type="button" class="swatch-btn swatch-amber" data-color="amber" title="Warm Amber"></button>
+          <button type="button" class="swatch-btn swatch-mint" data-color="mint" title="Mint Green"></button>
+          <button type="button" class="swatch-btn swatch-sky" data-color="sky" title="Sky Blue"></button>
+          <button type="button" class="swatch-btn swatch-lavender" data-color="lavender" title="Lavender"></button>
+          <button type="button" class="swatch-btn swatch-rose" data-color="rose" title="Rose Pink"></button>
+        </div>
+        <button type="button" class="save-btn" id="saveNoteBtn">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span id="toastMessage"></span>
+    <button class="toast-undo" id="toastUndoBtn" style="display:none;">Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "notable_pro_v2_data";
+      const THEME_KEY = "notable_pro_v2_theme";
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+      let notes = [];
+      let currentTab = "notes";
+      let searchQuery = "";
+      let activeNoteId = null;
+      let editorDraft = {
+        id: null,
+        title: "",
+        content: "",
+        color: "default",
+        pinned: false,
+        archived: false,
+        checklist: []
+      };
+      let lastUndoAction = null;
+      let toastTimer = null;
+
+      // DOM Elements
+      const notesContainer = document.getElementById("notesContainer");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const notesCountEl = document.getElementById("notesCount");
+      const archiveCountEl = document.getElementById("archiveCount");
+      const trashCountEl = document.getElementById("trashCount");
+      const trashBanner = document.getElementById("trashBanner");
+      const emptyTrashBtn = document.getElementById("emptyTrashBtn");
+      const newNoteBtn = document.getElementById("newNoteBtn");
+
+      // Viewer Elements
+      const viewerModal = document.getElementById("viewerModal");
+      const viewerSheet = document.getElementById("viewerSheet");
+      const closeViewerBtn = document.getElementById("closeViewerBtn");
+      const viewerActions = document.getElementById("viewerActions");
+      const viewerTitle = document.getElementById("viewerTitle");
+      const viewerMeta = document.getElementById("viewerMeta");
+      const viewerContent = document.getElementById("viewerContent");
+      const viewerChecklist = document.getElementById("viewerChecklist");
+
+      // Editor Elements
+      const editorModal = document.getElementById("editorModal");
+      const editorSheet = document.getElementById("editorSheet");
+      const closeEditorBtn = document.getElementById("closeEditorBtn");
+      const editorPinBtn = document.getElementById("editorPinBtn");
+      const editorTitle = document.getElementById("editorTitle");
+      const editorBody = document.getElementById("editorBody");
+      const editorChecklistList = document.getElementById("editorChecklistList");
+      const editorChecklistProgress = document.getElementById("editorChecklistProgress");
+      const newCheckItemInput = document.getElementById("newCheckItemInput");
+      const addCheckItemBtn = document.getElementById("addCheckItemBtn");
+      const colorSwatches = document.getElementById("colorSwatches");
+      const saveNoteBtn = document.getElementById("saveNoteBtn");
+
+      // Theme & Backup Elements
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const sunIcon = document.getElementById("sunIcon");
+      const moonIcon = document.getElementById("moonIcon");
+      const exportBtn = document.getElementById("exportBtn");
+      const importBtn = document.getElementById("importBtn");
+      const importFileInput = document.getElementById("importFileInput");
+
+      // Toast Elements
+      const toastEl = document.getElementById("toast");
+      const toastMessageEl = document.getElementById("toastMessage");
+      const toastUndoBtn = document.getElementById("toastUndoBtn");
+
+      // Theme Initialization
+      function initTheme() {
+        const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+        applyTheme(savedTheme);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(THEME_KEY, theme);
+        if (theme === "dark") {
+          sunIcon.style.display = "block";
+          moonIcon.style.display = "none";
+        } else {
+          sunIcon.style.display = "none";
+          moonIcon.style.display = "block";
+        }
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // Load & Purge Expired Trash (Zero Default Notes)
+      function loadNotes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            notes = [];
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) {
+            notes = [];
+            return;
+          }
+          const now = Date.now();
+          const validNotes = parsed.filter((note) => {
+            if (note.deletedAt && now - note.deletedAt >= THIRTY_DAYS_MS) {
+              return false; // Auto-purge after 30 days
+            }
+            return true;
+          });
+          notes = validNotes;
+          if (validNotes.length !== parsed.length) {
+            saveNotesToStorage();
+          }
+        } catch (err) {
+          console.error("Failed to load notes:", err);
+          notes = [];
+        }
+      }
+
+      function saveNotesToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        } catch (err) {
+          showToast("Storage full! Please export a JSON backup.");
+        }
+      }
+
+      function generateId() {
+        return "note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function formatDate(ts) {
+        return new Date(ts).toLocaleDateString(undefined, {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      function getDaysRemaining(deletedAt) {
+        const elapsed = Date.now() - deletedAt;
+        const remainingMs = Math.max(0, THIRTY_DAYS_MS - elapsed);
+        return Math.ceil(remainingMs / (24 * 60 * 60 * 1000));
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function showToast(msg, undoCallback = null) {
+        toastMessageEl.textContent = msg;
+        lastUndoAction = undoCallback;
+        toastUndoBtn.style.display = undoCallback ? "inline-block" : "none";
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+          lastUndoAction = null;
+        }, 4000);
+      }
+
+      toastUndoBtn.addEventListener("click", () => {
+        if (typeof lastUndoAction === "function") {
+          lastUndoAction();
+          toastEl.classList.remove("show");
+          lastUndoAction = null;
+        }
+      });
+
+      // Render Notes
+      function render() {
+        const activeNotes = notes.filter((n) => !n.archived && !n.deletedAt);
+        const archivedNotes = notes.filter((n) => n.archived && !n.deletedAt);
+        const trashedNotes = notes.filter((n) => Boolean(n.deletedAt));
+
+        notesCountEl.textContent = activeNotes.length;
+        archiveCountEl.textContent = archivedNotes.length;
+        trashCountEl.textContent = trashedNotes.length;
+
+        trashBanner.classList.toggle("visible", currentTab === "trash" && trashedNotes.length > 0);
+        newNoteBtn.style.display = currentTab === "trash" ? "none" : "inline-flex";
+
+        let list =
+          currentTab === "notes"
+            ? activeNotes
+            : currentTab === "archive"
+            ? archivedNotes
+            : trashedNotes;
+
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          list = list.filter((n) => {
+            const titleMatch = (n.title || "").toLowerCase().includes(q);
+            const contentMatch = (n.content || "").toLowerCase().includes(q);
+            const checkMatch = (n.checklist || []).some((item) =>
+              item.text.toLowerCase().includes(q)
+            );
+            return titleMatch || contentMatch || checkMatch;
+          });
+        }
+
+        list.sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
+
+        if (list.length === 0) {
+          const emptyMap = {
+            notes: {
+              title: searchQuery ? "No matching notes" : "No notes yet",
+              desc: searchQuery
+                ? "Try a different keyword or clear your search."
+                : "Tap '+ New Note' below to create your first note or checklist."
+            },
+            archive: {
+              title: "Archive is empty",
+              desc: "Notes you archive from your home screen will appear safely here."
+            },
+            trash: {
+              title: "Trash is empty",
+              desc: "Deleted notes stay here for 30 days before being permanently removed."
+            }
+          };
+          const info = emptyMap[currentTab];
+          notesContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <h3>${info.title}</h3>
+              <p>${info.desc}</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (currentTab === "notes") {
+          const pinned = list.filter((n) => n.pinned);
+          const others = list.filter((n) => !n.pinned);
+          let html = "";
+          if (pinned.length > 0) {
+            html += `<div class="section-label">Pinned</div><div class="notes-grid">${pinned
+              .map(renderNoteCard)
+              .join("")}</div>`;
+          }
+          if (others.length > 0) {
+            if (pinned.length > 0) {
+              html += `<div class="section-label">Others</div>`;
+            }
+            html += `<div class="notes-grid">${others.map(renderNoteCard).join("")}</div>`;
+          }
+          notesContainer.innerHTML = html;
+        } else {
+          notesContainer.innerHTML = `<div class="notes-grid">${list
+            .map(renderNoteCard)
+            .join("")}</div>`;
+        }
+      }
+
+      function renderNoteCard(note) {
+        const checklist = note.checklist || [];
+        const doneCount = checklist.filter((i) => i.done).length;
+        const previewItems = checklist.slice(0, 3);
+        const remainingItems = checklist.length - previewItems.length;
+
+        const checklistHtml =
+          checklist.length > 0
+            ? `<div class="card-checklist-preview">
+                ${previewItems
+                  .map(
+                    (item) => `
+                  <div class="card-check-item ${item.done ? "done" : ""}">
+                    <span class="card-check-box">${item.done ? "✓" : ""}</span>
+                    <span>${escapeHtml(item.text)}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+                ${
+                  remainingItems > 0
+                    ? `<div style="font-size:12px;color:var(--text-muted);padding-left:23px;">+${remainingItems} more item(s)</div>`
+                    : ""
+                }
+              </div>`
+            : "";
+
+        let footerRight = "";
+        if (note.deletedAt) {
+          const daysLeft = getDaysRemaining(note.deletedAt);
+          footerRight = `
+            <div class="card-quick-actions">
+              <button class="mini-action-btn" data-action="restore" data-id="${note.id}">Recover</button>
+              <button class="mini-action-btn danger" data-action="purge" data-id="${note.id}">Delete</button>
+            </div>
+          `;
+        } else if (checklist.length > 0) {
+          footerRight = `<span class="badge-pill">✓ ${doneCount}/${checklist.length}</span>`;
+        }
+
+        const metaBadge = note.deletedAt
+          ? `<span class="badge-pill expiry">${getDaysRemaining(note.deletedAt)}d left</span>`
+          : `<span>${formatDate(note.updatedAt || note.createdAt)}</span>`;
+
+        return `
+          <article class="note-card" data-id="${note.id}" data-color="${note.color || "default"}">
+            <div class="note-card-header">
+              <h3 class="note-title">${escapeHtml(note.title || "Untitled Note")}</h3>
+              ${
+                note.pinned && !note.deletedAt
+                  ? `<span class="pin-badge" title="Pinned">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 3H8v2h1v5.5L6.5 13v2H11v6l1 1 1-1v-6h4.5v-2L15 10.5V5h1V3z"/>
+                      </svg>
+                    </span>`
+                  : ""
+              }
+            </div>
+            ${
+              note.content
+                ? `<div class="note-preview">${escapeHtml(note.content)}</div>`
+                : ""
+            }
+            ${checklistHtml}
+            <div class="note-footer">
+              ${metaBadge}
+              ${footerRight}
+            </div>
+          </article>
+        `;
+      }
+
+      // Card Click & Quick Actions Delegation
+      notesContainer.addEventListener("click", (e) => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          e.stopPropagation();
+          const id = actionBtn.getAttribute("data-id");
+          const action = actionBtn.getAttribute("data-action");
+          if (action === "restore") restoreFromTrash(id);
+          if (action === "purge") permanentlyDeleteNote(id);
+          return;
+        }
+
+        const card = e.target.closest(".note-card");
+        if (card) {
+          const id = card.getAttribute("data-id");
+          openViewer(id);
+        }
+      });
+
+      // View-Only Reader Mode
+      function openViewer(id) {
+        const note = notes.find((n) => n.id === id);
+        if (!note) return;
+        activeNoteId = id;
+
+        viewerSheet.setAttribute("data-color", note.color || "default");
+        viewerTitle.textContent = note.title || "Untitled Note";
+
+        if (note.deletedAt) {
+          viewerMeta.innerHTML = `<span class="badge-pill expiry">In Trash • ${getDaysRemaining(
+            note.deletedAt
+          )} days left before auto-delete</span>`;
+        } else {
+          viewerMeta.textContent = `Updated ${formatDate(note.updatedAt || note.createdAt)}`;
+        }
+
+        viewerContent.textContent = note.content || "";
+        viewerContent.style.display = note.content ? "block" : "none";
+
+        renderViewerChecklist(note);
+        renderViewerActions(note);
+        viewerModal.classList.add("open");
+      }
+
+      function renderViewerChecklist(note) {
+        const items = note.checklist || [];
+        if (items.length === 0) {
+          viewerChecklist.innerHTML = "";
+          return;
+        }
+        viewerChecklist.innerHTML = items
+          .map(
+            (item, idx) => `
+            <label class="viewer-check-row ${item.done ? "done" : ""}">
+              <input type="checkbox" data-check-idx="${idx}" ${item.done ? "checked" : ""} ${
+              note.deletedAt ? "disabled" : ""
+            } />
+              <span class="viewer-check-text">${escapeHtml(item.text)}</span>
+            </label>
+          `
+          )
+          .join("");
+      }
+
+      viewerChecklist.addEventListener("change", (e) => {
+        if (!e.target.matches("input[type='checkbox']")) return;
+        const idx = Number(e.target.getAttribute("data-check-idx"));
+        const note = notes.find((n) => n.id === activeNoteId);
+        if (!note || note.deletedAt || !note.checklist[idx]) return;
+
+        note.checklist[idx].done = e.target.checked;
+        note.updatedAt = Date.now();
+        saveNotesToStorage();
+        renderViewerChecklist(note);
+        render();
+      });
+
+      function renderViewerActions(note) {
+        if (note.deletedAt) {
+          viewerActions.innerHTML = `
+            <button class="mini-action-btn" id="viewerRestoreBtn">Recover</button>
+            <button class="mini-action-btn danger" id="viewerPurgeBtn">Delete Forever</button>
+          `;
+          document.getElementById("viewerRestoreBtn").onclick = () => {
+            restoreFromTrash(note.id);
+            closeViewer();
+          };
+          document.getElementById("viewerPurgeBtn").onclick = () => {
+            permanentlyDeleteNote(note.id);
+            closeViewer();
+          };
+          return;
+        }
+
+        viewerActions.innerHTML = `
+          <button class="icon-btn" id="viewerEditBtn" title="Edit Note" aria-label="Edit Note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="viewerPinBtn" title="${
+            note.pinned ? "Unpin" : "Pin"
+          }" aria-label="Pin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="${
+              note.pinned ? "currentColor" : "none"
+            }" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 17v5"></path>
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="viewerArchiveBtn" title="${
+            note.archived ? "Unarchive" : "Archive"
+          }" aria-label="Archive">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="21 8 21 21 3 21 3 8"></polyline>
+              <rect x="1" y="3" width="22" height="5"></rect>
+              <line x1="10" y1="12" x2="14" y2="12"></line>
+            </svg>
+          </button>
+          <button class="icon-btn danger" id="viewerDeleteBtn" title="Move to Trash" aria-label="Move to Trash">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        `;
+
+        document.getElementById("viewerEditBtn").onclick = () => {
+          closeViewer();
+          openEditor(note.id);
+        };
+
+        document.getElementById("viewerPinBtn").onclick = () => {
+          note.pinned = !note.pinned;
+          note.updatedAt = Date.now();
+          saveNotesToStorage();
+          renderViewerActions(note);
+          render();
+          showToast(note.pinned ? "Note pinned" : "Note unpinned");
+        };
+
+        document.getElementById("viewerArchiveBtn").onclick = () => {
+          note.archived = !note.archived;
+          if (note.archived) note.pinned = false;
+          note.updatedAt = Date.now();
+          saveNotesToStorage();
+          closeViewer();
+          render();
+          showToast(note.archived ? "Note archived" : "Moved back to Notes", () => {
+            note.archived = !note.archived;
+            saveNotesToStorage();
+            render();
+          });
+        };
+
+        document.getElementById("viewerDeleteBtn").onclick = () => {
+          moveToTrash(note.id);
+          closeViewer();
+        };
+      }
+
+      function closeViewer() {
+        viewerModal.classList.remove("open");
+        activeNoteId = null;
+      }
+
+      closeViewerBtn.addEventListener("click", closeViewer);
+      viewerModal.addEventListener("click", (e) => {
+        if (e.target === viewerModal) closeViewer();
+      });
+
+      // Editor Mode (Create / Update)
+      function openEditor(id = null) {
+        if (id) {
+          const existing = notes.find((n) => n.id === id);
+          if (!existing) return;
+          editorDraft = {
+            id: existing.id,
+            title: existing.title || "",
+            content: existing.content || "",
+            color: existing.color || "default",
+            pinned: Boolean(existing.pinned),
+            archived: Boolean(existing.archived),
+            checklist: (existing.checklist || []).map((i) => ({ ...i }))
+          };
+        } else {
+          editorDraft = {
+            id: null,
+            title: "",
+            content: "",
+            color: "default",
+            pinned: false,
+            archived: false,
+            checklist: []
+          };
+        }
+
+        editorTitle.value = editorDraft.title;
+        editorBody.value = editorDraft.content;
+        newCheckItemInput.value = "";
+        updateEditorColorUI(editorDraft.color);
+        updateEditorPinUI();
+        renderEditorChecklist();
+        editorModal.classList.add("open");
+        setTimeout(() => editorTitle.focus(), 50);
+      }
+
+      function closeEditor() {
+        editorModal.classList.remove("open");
+      }
+
+      closeEditorBtn.addEventListener("click", closeEditor);
+      editorModal.addEventListener("click", (e) => {
+        if (e.target === editorModal) closeEditor();
+      });
+
+      newNoteBtn.addEventListener("click", () => openEditor(null));
+
+      function updateEditorColorUI(color) {
+        editorDraft.color = color;
+        editorSheet.setAttribute("data-color", color);
+        colorSwatches.querySelectorAll(".swatch-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-color") === color);
+        });
+      }
+
+      colorSwatches.addEventListener("click", (e) => {
+        const btn = e.target.closest(".swatch-btn");
+        if (!btn) return;
+        updateEditorColorUI(btn.getAttribute("data-color"));
+      });
+
+      function updateEditorPinUI() {
+        editorPinBtn.style.color = editorDraft.pinned ? "var(--accent)" : "var(--text-primary)";
+        editorPinBtn.style.borderColor = editorDraft.pinned
+          ? "var(--accent)"
+          : "var(--border-color)";
+      }
+
+      editorPinBtn.addEventListener("click", () => {
+        editorDraft.pinned = !editorDraft.pinned;
+        updateEditorPinUI();
+      });
+
+      function renderEditorChecklist() {
+        const items = editorDraft.checklist;
+        const doneCount = items.filter((i) => i.done).length;
+        editorChecklistProgress.textContent =
+          items.length > 0 ? `${doneCount}/${items.length} done` : "";
+
+        editorChecklistList.innerHTML = items
+          .map(
+            (item, idx) => `
+            <div class="checklist-edit-row ${item.done ? "done" : ""}">
+              <input type="checkbox" data-idx="${idx}" ${item.done ? "checked" : ""} />
+              <input type="text" data-text-idx="${idx}" value="${escapeHtml(item.text)}" />
+              <button type="button" class="remove-item-btn" data-remove-idx="${idx}" aria-label="Remove">✕</button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      function addChecklistItem() {
+        const text = newCheckItemInput.value.trim();
+        if (!text) return;
+        editorDraft.checklist.push({ text, done: false });
+        newCheckItemInput.value = "";
+        renderEditorChecklist();
+        newCheckItemInput.focus();
+      }
+
+      addCheckItemBtn.addEventListener("click", addChecklistItem);
+      newCheckItemInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addChecklistItem();
+        }
+      });
+
+      editorChecklistList.addEventListener("change", (e) => {
+        if (e.target.matches("input[type='checkbox']")) {
+          const idx = Number(e.target.getAttribute("data-idx"));
+          editorDraft.checklist[idx].done = e.target.checked;
+          renderEditorChecklist();
+        }
+      });
+
+      editorChecklistList.addEventListener("input", (e) => {
+        if (e.target.matches("input[type='text']")) {
+          const idx = Number(e.target.getAttribute("data-text-idx"));
+          editorDraft.checklist[idx].text = e.target.value;
+        }
+      });
+
+      editorChecklistList.addEventListener("click", (e) => {
+        const removeBtn = e.target.closest("[data-remove-idx]");
+        if (removeBtn) {
+          const idx = Number(removeBtn.getAttribute("data-remove-idx"));
+          editorDraft.checklist.splice(idx, 1);
+          renderEditorChecklist();
+        }
+      });
+
+      saveNoteBtn.addEventListener("click", () => {
+        const title = editorTitle.value.trim();
+        const content = editorBody.value.trim();
+        const cleanChecklist = editorDraft.checklist
+          .map((i) => ({ text: i.text.trim(), done: Boolean(i.done) }))
+          .filter((i) => i.text.length > 0);
+
+        if (!title && !content && cleanChecklist.length === 0) {
+          showToast("Write something before saving!");
+          return;
+        }
+
+        const now = Date.now();
+        if (editorDraft.id) {
+          const idx = notes.findIndex((n) => n.id === editorDraft.id);
+          if (idx !== -1) {
+            notes[idx] = {
+              ...notes[idx],
+              title,
+              content,
+              color: editorDraft.color,
+              pinned: editorDraft.pinned,
+              checklist: cleanChecklist,
+              updatedAt: now
+            };
+          }
+          showToast("Note updated");
+        } else {
+          notes.unshift({
+            id: generateId(),
+            title,
+            content,
+            color: editorDraft.color,
+            pinned: editorDraft.pinned,
+            archived: false,
+            deletedAt: null,
+            checklist: cleanChecklist,
+            createdAt: now,
+            updatedAt: now
+          });
+          if (currentTab !== "notes") {
+            currentTab = "notes";
+            updateTabsUI();
+          }
+          showToast("Note saved");
+        }
+
+        saveNotesToStorage();
+        closeEditor();
+        render();
+      });
+
+      // Trash Operations
+      function moveToTrash(id) {
+        const note = notes.find((n) => n.id === id);
+        if (!note) return;
+        const prevArchived = note.archived;
+        const prevPinned = note.pinned;
+        note.deletedAt = Date.now();
+        note.pinned = false;
+        saveNotesToStorage();
+        render();
+
+        showToast("Moved to Trash (30 days)", () => {
+          note.deletedAt = null;
+          note.archived = prevArchived;
+          note.pinned = prevPinned;
+          saveNotesToStorage();
+          render();
+        });
+      }
+
+      function restoreFromTrash(id) {
+        const note = notes.find((n) => n.id === id);
+        if (!note) return;
+        note.deletedAt = null;
+        note.updatedAt = Date.now();
+        saveNotesToStorage();
+        render();
+        showToast("Note recovered");
+      }
+
+      function permanentlyDeleteNote(id) {
+        notes = notes.filter((n) => n.id !== id);
+        saveNotesToStorage();
+        render();
+        showToast("Permanently deleted");
+      }
+
+      emptyTrashBtn.addEventListener("click", () => {
+        const trashCount = notes.filter((n) => Boolean(n.deletedAt)).length;
+        if (trashCount === 0) return;
+        notes = notes.filter((n) => !n.deletedAt);
+        saveNotesToStorage();
+        render();
+        showToast("Trash emptied");
+      });
+
+      // Tabs & Search
+      function updateTabsUI() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === currentTab);
+        });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentTab = btn.getAttribute("data-tab");
+          updateTabsUI();
+          render();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
+        render();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.remove("visible");
+        render();
+      });
+
+      // Export & Import JSON Backup
+      exportBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(notes, null, 2)], {
+          type: "application/json"
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `notable-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup downloaded");
+      });
+
+      importBtn.addEventListener("click", () => importFileInput.click());
+
+      importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const imported = JSON.parse(event.target.result);
+            if (!Array.isArray(imported)) throw new Error("Invalid format");
+            const existingIds = new Set(notes.map((n) => n.id));
+            let added = 0;
+            imported.forEach((item) => {
+              if (item && typeof item === "object" && !existingIds.has(item.id)) {
+                notes.push(item);
+                added++;
+              }
+            });
+            saveNotesToStorage();
+            render();
+            showToast(`Imported ${added} note(s)`);
+          } catch (err) {
+            showToast("Invalid backup file");
+          }
+          importFileInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      // Boot
+      initTheme();
+      loadNotes();
+      render();
+    })();
+  </script>
+</body>
+</html>
